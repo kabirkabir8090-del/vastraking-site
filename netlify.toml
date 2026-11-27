@@ -1,18 +1,16 @@
- [build]
+[build]
   publish = "."
-  functions = "netlify/functions"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/claude"
+  to = "/.netlify/functions/claude-agent"
+  status = 200
 
 [[redirects]]
   from = "/sitemap.xml"
   to = "/.netlify/functions/sitemap"
   status = 200
-
-[[edge_functions]]
-  # Note: Agar Edge Functions ki jagah standard Netlify Functions use karein toh niche wala rule chalega:
-
-[[redirects]]
-  from = "/"
-  to = "/.netlify/functions/dynamic-seo"
-  status = 200
-  force = true
-  conditions = {Query = ["product"]}
